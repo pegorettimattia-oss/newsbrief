@@ -557,6 +557,123 @@ years.addEventListener("input",calculatePAC);
 rate.addEventListener("input",calculatePAC);
 calculatePAC();
 </script>
+<!-- Pulsante tre barrette in alto a destra -->
+<button id="menuBtn" style="position:fixed;top:16px;right:16px;z-index:1000;background:#111;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:20px;cursor:pointer;">
+  ☰
+</button>
+
+<!-- Pannello laterale Login / Profilo -->
+<div id="authDrawer" style="display:none;position:fixed;top:0;right:0;width:300px;max-width:85vw;height:100%;background:#18181b;color:#fff;padding:24px;z-index:1001;box-shadow:-4px 0 20px rgba(0,0,0,0.4);font-family:sans-serif;">
+  <button id="closeDrawer" style="background:none;border:none;color:#aaa;font-size:22px;float:right;cursor:pointer;">✕</button>
+  <h3 style="margin-top:0;">Area Riservata</h3>
+
+  <!-- Vista non loggato -->
+  <div id="loggedOutView">
+    <input id="emailInput" type="email" placeholder="La tua email" style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #333;background:#09090b;color:#fff;box-sizing:border-box;">
+    <input id="passwordInput" type="password" placeholder="Password (min. 6 caratteri)" style="width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #333;background:#09090b;color:#fff;box-sizing:border-box;">
+    <button id="loginBtn" style="width:100%;padding:10px;margin-top:8px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Accedi</button>
+    <button id="signupBtn" style="width:100%;padding:10px;margin-top:8px;background:#27272a;color:#fff;border:none;border-radius:6px;cursor:pointer;">Registrati</button>
+  </div>
+
+  <!-- Vista loggato -->
+  <div id="loggedInView" style="display:none;">
+    <p id="userEmailText" style="font-size:14px;color:#a1a1aa;"></p>
+    <div id="paymentStatusBox" style="padding:12px;border-radius:8px;margin:16px 0;background:#27272a;"></div>
+    <button id="logoutBtn" style="width:100%;padding:10px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;">Esci</button>
+  </div>
+
+  <p id="authMsg" style="font-size:13px;color:#fbbf24;margin-top:12px;"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://wkuznmlhjdezwogrykfg.supabase.co";
+  const SUPABASE_KEY = "INSERISCI_QUI_LA_TUA_CHIAVE_SB_PUBLISHABLE";
+  const STRIPE_PAYMENT_LINK = "INSERISCI_LINK_STRIPE";
+
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const menuBtn = document.getElementById("menuBtn");
+  const closeDrawer = document.getElementById("closeDrawer");
+  const authDrawer = document.getElementById("authDrawer");
+  const authMsg = document.getElementById("authMsg");
+
+  menuBtn.onclick = () => authDrawer.style.display = "block";
+  closeDrawer.onclick = () => authDrawer.style.display = "none";
+
+  // Registrazione
+  document.getElementById("signupBtn").onclick = async () => {
+    const email = document.getElementById("emailInput").value.trim();
+    const password = document.getElementById("passwordInput").value;
+    authMsg.textContent = "Registrazione in corso...";
+
+    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+    if (error) {
+      authMsg.textContent = "Errore: " + error.message;
+      return;
+    }
+    if (data.user) {
+      await supabaseClient.from("profiles").insert([{ id: data.user.id, email: email, has_paid: false }]);
+    }
+    authMsg.textContent = "Registrazione completata! Controlla l'email o fai subito login.";
+    checkUser();
+  };
+
+  // Login
+  document.getElementById("loginBtn").onclick = async () => {
+    const email = document.getElementById("emailInput").value.trim();
+    const password = document.getElementById("passwordInput").value;
+    authMsg.textContent = "Accesso in corso...";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) {
+      authMsg.textContent = "Errore: " + error.message;
+      return;
+    }
+    authMsg.textContent = "";
+    checkUser();
+  };
+
+  // Logout
+  document.getElementById("logoutBtn").onclick = async () => {
+    await supabaseClient.auth.signOut();
+    checkUser();
+  };
+
+  // Controlla stato login e pagamento
+  async function checkUser() {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    const loggedOutView = document.getElementById("loggedOutView");
+    const loggedInView = document.getElementById("loggedInView");
+    const statusBox = document.getElementById("paymentStatusBox");
+
+    if (!user) {
+      loggedOutView.style.display = "block";
+      loggedInView.style.display = "none";
+      return;
+    }
+
+    loggedOutView.style.display = "none";
+    loggedInView.style.display = "block";
+    document.getElementById("userEmailText").textContent = "Connesso come: " + user.email;
+
+    const { data: profile } = await supabaseClient
+      .from("profiles")
+      .select("has_paid")
+      .eq("id", user.id)
+      .single();
+
+    if (profile && profile.has_paid) {
+      statusBox.innerHTML = "✅ <strong>Abbonamento attivo</strong><br><br><a href='#contenuti' style='color:#4ade80;font-weight:bold;'>Apri i contenuti riservati →</a>";
+      // Qui puoi anche sbloccare sezioni nascoste della pagina:
+      // document.getElementById("contenutiRiservati").style.display = "block";
+    } else {
+      statusBox.innerHTML = "🔒 <strong>Accesso non ancora sbloccato</strong><br><br><a href='" + STRIPE_PAYMENT_LINK + "?client_reference_id=" + user.id + "' style='display:inline-block;padding:10px 14px;background:#16a34a;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;'>Completa il pagamento</a>";
+    }
+  }
+
+  checkUser();
+</script>
 
 </body>
 </html>
