@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newsbrief Finance | Impara a investire</title>
+<meta name="description" content="Una guida semplice e concreta per imparare a investire e gestire i propri risparmi.">
+
+<style>
+:root {
+  --bg:#05090d;
+  --panel:#0c1720;
+  --panel2:#10232e;
+  --cyan:#00e5e5;
+  --green:#00cdaa;
+  --white:#f5f8fa;
+  --muted:#a5b4bd;
+  --border:rgba(0,229,229,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.65;
+}
+header{
+  padding:20px 6%;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid var(--border);
+}
+header img{
+  width:65px;
+  height:65px;
+  object-fit:contain;
+}
+.brand{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.brand span{color:var(--cyan)}
+.container{width:88%;max-width:1100px;margin:auto}
+.hero{text-align:center;padding:75px 15px 55px}
+.eyebrow{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:12px;
+}
+h1{
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.15;
+  margin:15px 0;
+}
+h1 span,h2 span{color:var(--cyan)}
+.hero p{
+  max-width:680px;
+  margin:18px auto;
+  color:var(--muted);
+  font-size:18px;
+}
+button,.btn{
+  display:inline-block;
+  background:linear-gradient(100deg,var(--cyan),var(--green));
+  color:#001014;
+  border:0;
+  border-radius:9px;
+  padding:14px 24px;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+  text-decoration:none;
+  transition:.2s;
+}
+button:hover,.btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+}
+section{
+  padding:55px 0;
+  border-top:1px solid var(--border);
+}
+h2{font-size:clamp(25px,4vw,36px);margin-bottom:18px}
+h3{margin-bottom:10px;color:var(--cyan)}
+p{margin:12px 0}
+.muted{color:var(--muted)}
+.quote{
+  background:var(--panel2);
+  border-left:4px solid var(--cyan);
+  padding:24px;
+  border-radius:10px;
+  font-size:21px;
+  font-weight:bold;
+  margin:25px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+  margin-top:25px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+}
+.card p{color:var(--muted)}
+.notice{
+  background:rgba(0,229,229,.07);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:10px;
+  margin:20px 0;
+  color:var(--muted);
+}
+.center{text-align:center}
+#checkoutScreen{
+  display:none;
+  min-height:80vh;
+  padding:65px 0;
+}
+.checkout-card{
+  max-width:650px;
+  margin:auto;
+  padding:35px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  text-align:center;
+}
+.price{
+  font-size:48px;
+  font-weight:900;
+  color:var(--cyan);
+  margin:18px 0;
+}
+.checkout-list{
+  list-style:none;
+  text-align:left;
+  margin:25px 0;
+}
+.checkout-list li{
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+}
+.checkout-list li:before{
+  content:"✓";
+  color:var(--cyan);
+  font-weight:bold;
+  margin-right:10px;
+}
+.back-btn{
+  background:transparent;
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  margin-top:15px;
+}
+input[type=range]{
+  width:100%;
+  accent-color:var(--cyan);
+  margin:12px 0;
+}
+.result{
+  background:var(--panel2);
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+}
+.result strong{
+  color:var(--cyan);
+  font-size:25px;
+}
+iframe{
+  width:100%;
+  height:420px;
+  border:0;
+  border-radius:12px;
+  margin-top:20px;
+}
+footer{
+  text-align:center;
+  padding:35px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+footer img{
+  width:65px;
+  height:65px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:600px){
+  header{padding:15px 5%}
+  .container{width:90%}
+  .hero{padding-top:55px}
+  .checkout-card{padding:24px 18px}
+  iframe{height:320px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTESTAZIONE CON LOGO -->
+<header>
+  <img src="newsbrief-logo.jpg" alt="Newsbrief Finance logo">
+  <div class="brand">NEWSBRIEF <span>FINANCE</span></div>
+</header>
+
+<!-- CONTENUTO GRATUITO -->
+<div id="freeContent">
+
+  <div class="hero">
+    <div class="eyebrow">EDUCAZIONE FINANZIARIA</div>
+    <h1>Impara a far crescere<br>i tuoi <span>risparmi</span></h1>
+    <p>Comprendere gli investimenti, conoscere i mercati e costruire un metodo consapevole per il proprio futuro finanziario.</p>
+    <a class="btn" href="#risparmio">Inizia a leggere</a>
+  </div>
+
+  <main class="container">
+    <section id="risparmio">
+      <div class="eyebrow">IL PRIMO PASSO</div>
+      <h2>Da dove <span>iniziare</span></h2>
+
+      <div class="quote">
+        Gli investimenti in Borsa non sono un metodo per fare soldi facili, ma un metodo per far fruttare i propri risparmi.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Parti da te stesso</h3>
+          <p>Il capitale iniziale può essere anche piccolo. L'importante è conoscere ciò che stai facendo e investire in modo consapevole.</p>
+        </div>
+
+        <div class="card">
+          <h3>Non servono milioni</h3>
+          <p>Io sono partito con 50 € risparmiati lavorando. Non conta soltanto la cifra iniziale, ma anche il metodo e la costanza.</p>
+        </div>
+
+        <div class="card">
+          <h3>Il tempo conta</h3>
+          <p>Investire con un orizzonte temporale lungo permette di comprendere meglio il potenziale della crescita composta.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        Prima di investire, è importante costruire una riserva di liquidità per affrontare gli imprevisti. Non investire denaro che potrebbe servirti nel breve periodo.
+      </div>
+
+      <div class="center" style="padding:25px 0">
+        <h2>Vuoi approfondire?</h2>
+        <p class="muted">Accedi alla guida completa e scopri gli argomenti dedicati agli investimenti.</p>
+        <button onclick="showCheckout()">Continua a leggere</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- SCHERMATA PAGAMENTO STRIPE -->
+<div id="checkoutScreen">
+  <div class="container">
+    <div class="checkout-card">
+
+      <div class="eyebrow">NEWSBRIEF FINANCE PREMIUM</div>
+      <h2>Accedi alla <span>guida completa</span></h2>
+
+      <p class="muted">
+        Approfondisci i principali concetti dell'investimento con un percorso educativo pensato per chi vuole iniziare a gestire i propri risparmi con maggiore consapevolezza.
+      </p>
+
+      <div class="price">49,99 €</div>
+      <p class="muted">Pagamento unico · Nessun abbonamento</p>
+
+      <ul class="checkout-list">
+        <li>Inflazione e potere d'acquisto</li>
+        <li>Mercati finanziari e strumenti d'investimento</li>
+        <li>Differenza tra azioni ed ETF</li>
+        <li>Mindset e gestione del rischio</li>
+        <li>Come analizzare un investimento</li>
+        <li>Interesse composto</li>
+        <li>Piano di accumulo (PAC) e calcolatore</li>
+        <li>Grafici e andamento dei mercati</li>
+        <li>Broker e costi da conoscere</li>
+      </ul>
+
+      <a class="btn" style="width:100%"
+         href="https://buy.stripe.com/9B63cw9BugNU0RheKZdIA00"
+         target="_blank"
+         rel="noopener noreferrer">
+        Paga 49,99 € con Stripe
+      </a>
+
+      <p class="small" style="margin-top:18px">
+        Il pagamento viene gestito tramite Stripe.
+      </p>
+
+      <p class="small">
+        La consegna automatica della guida via email non è ancora attiva: verrà collegata successivamente.
+      </p>
+
+      <button class="back-btn" onclick="showFree()">
+        Torna alla pagina iniziale
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- CONTENUTI PREMIUM -->
+<div id="premiumContent" style="display:none">
+<main class="container">
+
+  <section id="inflazione">
+    <div class="eyebrow">01 · POTERE D'ACQUISTO</div>
+    <h2>Cos'è <span>l'inflazione</span>?</h2>
+    <p>L'inflazione è l'aumento generale dei prezzi di beni e servizi nel tempo. Quando i prezzi aumentano, con la stessa quantità di denaro puoi acquistare meno cose.</p>
+    <p>Immagina di avere 1.000 € fermi sul conto. Se i prezzi aumentassero mediamente del 3% ogni anno, il potere d'acquisto di quei soldi diminuirebbe progressivamente.</p>
+
+    <div class="card">
+      <h3>Un esempio pratico</h3>
+      <p>Con un'inflazione ipotetica del 3% annuo, dopo 10 anni 1.000 € avrebbero un potere d'acquisto equivalente a circa 744 € di oggi.</p>
+
+      <svg viewBox="0 0 600 240" width="100%" role="img" aria-label="Esempio di diminuzione del potere d'acquisto">
+        <line x1="45" y1="195" x2="570" y2="195" stroke="#60717c"/>
+        <polyline points="45,40 100,60 155,78 210,95 265,112 320,128 375,143 430,158 485,172 540,185" fill="none" stroke="#00e5e5" stroke-width="4"/>
+        <text x="45" y="220" fill="#a5b4bd" font-size="12">Oggi</text>
+        <text x="510" y="220" fill="#a5b4bd" font-size="12">10 anni</text>
+        <text x="45" y="28" fill="#00e5e5" font-size="14">1.000 €</text>
+        <text x="470" y="150" fill="#00e5e5" font-size="14">744 €</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="mercati">
+    <div class="eyebrow">02 · CONOSCERE I MERCATI</div>
+    <h2>Quali sono i principali <span>mercati finanziari</span>?</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Azioni</h3>
+        <p>Acquistando un'azione compri una piccola quota di una società quotata in Borsa. Il suo valore può salire o scendere.</p>
+      </div>
+
+      <div class="card">
+        <h3>ETF</h3>
+        <p>Un ETF è un fondo quotato che replica un indice o un insieme di attività, permettendo di investire in più strumenti con un solo prodotto.</p>
+      </div>
+
+      <div class="card">
+        <h3>Criptovalute</h3>
+        <p>Le criptovalute sono attività digitali caratterizzate da elevata volatilità e rischi specifici. È importante comprenderle prima di esporsi.</p>
+      </div>
+
+      <div class="card">
+        <h3>Forex</h3>
+        <p>Il mercato valutario consente di scambiare valute. L'utilizzo della leva finanziaria può amplificare notevolmente le perdite.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="azioni-etf">
+    <div class="eyebrow">03 · AZIONI ED ETF</div>
+    <h2>Azioni o <span>ETF</span>?</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Investire in una singola azione</h3>
+        <p>Acquistando Tesla, per esempio, investi in una singola azienda. Il risultato dipende in larga parte dalle sue performance e dalle aspettative del mercato.</p>
+      </div>
+
+      <div class="card">
+        <h3>Investire in un ETF</h3>
+        <p>Un ETF che replica l'S&P 500 permette di ottenere esposizione a numerose grandi società statunitensi attraverso un unico strumento.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      Un ETF diversificato non elimina il rischio: il suo valore può comunque diminuire anche in modo significativo.
+    </div>
+  </section>
+
+  <section id="mindset">
+    <div class="eyebrow">04 · MENTALITÀ</div>
+    <h2>Il giusto <span>mindset</span> dell'investitore</h2>
+
+    <div class="grid">
+      <div class="card"><h3>Disciplina</h3><p>Seguire una strategia ragionata è spesso più utile che reagire impulsivamente alle notizie.</p></div>
+      <div class="card"><h3>Gestione del rischio</h3><p>Non investire tutto in un singolo strumento e valuta sempre quanto potresti perdere.</p></div>
+      <div class="card"><h3>Diversificazione</h3><p>Distribuire gli investimenti tra strumenti e aree diverse può ridurre il rischio specifico.</p></div>
+      <div class="card"><h3>Costi</h3><p>Commissioni e spese ricorrenti incidono sul risultato nel lungo periodo. Impara a riconoscerle.</p></div>
+      <div class="card"><h3>Costanza</h3><p>Un piano sostenibile e coerente con le proprie possibilità può aiutare a mantenere la disciplina.</p></div>
+      <div class="card"><h3>Pazienza</h3><p>I mercati attraversano fasi positive e negative. Investire richiede un orizzonte temporale adeguato.</p></div>
+    </div>
+  </section>
+
+  <section id="analisi">
+    <div class="eyebrow">05 · ANALISI</div>
+    <h2>Come valutare un <span>investimento</span></h2>
+    <p>Prima di acquistare uno strumento finanziario, cerca di capire in cosa stai investendo, quali rischi comporta, quali costi prevede e quale ruolo potrebbe avere nel tuo portafoglio.</p>
+
+    <div class="grid">
+      <div class="card"><h3>Obiettivo</h3><p>Perché stai investendo? Qual è il tuo orizzonte temporale?</p></div>
+      <div class="card"><h3>Rischio</h3><p>Quanto potrebbe oscillare il valore? Potresti sopportare una perdita?</p></div>
+      <div class="card"><h3>Costi</h3><p>Controlla commissioni, TER e altri eventuali costi.</p></div>
+    </div>
+
+    <p class="muted">Puoi approfondire l'analisi dei grafici con strumenti come TradingView.</p>
+
+    <iframe title="Grafico S&P 500" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_sp&symbol=SP%3ASPX&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=1&toolbarbg=f1f3f6&theme=dark&style=1&timezone=Europe%2FRome&withdateranges=1&hideideas=1&studies=[]&locale=it"></iframe>
+  </section>
+
+  <section id="composto">
+    <div class="eyebrow">06 · CRESCITA NEL TEMPO</div>
+    <h2>L'interesse <span>composto</span></h2>
+    <p>L'interesse composto si verifica quando i rendimenti generati da un capitale vengono reinvestiti e possono a loro volta produrre nuovi rendimenti.</p>
+    <p>Nel tempo, questo meccanismo può contribuire alla crescita del capitale. Naturalmente, nei mercati finanziari i rendimenti non sono garantiti e possono esserci anche perdite.</p>
+
+    <div class="card">
+      <h3>Un esempio ipotetico</h3>
+      <p>1.000 € investiti per 20 anni con un rendimento annuo costante ipotetico del 7% diventerebbero circa 3.870 €, prima di costi e imposte.</p>
+    </div>
+  </section>
+
+  <section id="pac">
+    <div class="eyebrow">07 · PIANO DI ACCUMULO</div>
+    <h2>Calcola il tuo <span>PAC</span></h2>
+    <p>Un piano di accumulo del capitale (PAC) consiste nell'investire una somma a intervalli regolari, per esempio ogni mese. Qui puoi simulare diversi scenari.</p>
+
+    <div class="card">
+      <label for="monthly">Investimento mensile: <strong id="monthlyLabel">100 €</strong></label>
+      <input id="monthly" type="range" min="20" max="1000" step="10" value="100">
+
+      <label for="years">Durata: <strong id="yearsLabel">15 anni</strong></label>
+      <input id="years" type="range" min="2" max="35" step="1" value="15">
+
+      <label for="rate">Rendimento annuo ipotetico: <strong id="rateLabel">7%</strong></label>
+      <input id="rate" type="range" min="0" max="12" step="0.5" value="7">
+
+      <div class="result">
+        <p>Capitale versato</p>
+        <strong id="invested">18.000 €</strong>
+        <p>Valore finale ipotetico</p>
+        <strong id="finalValue">31.696 €</strong>
+        <p>Rendimento ipotetico</p>
+        <strong id="gain">13.696 €</strong>
+      </div>
+
+      <p class="small">Simulazione matematica a rendimento costante, con versamenti mensili a fine periodo. Non considera costi, imposte o inflazione. Non rappresenta una previsione né garantisce rendimenti.</p>
+    </div>
+  </section>
+
+  <section id="performance">
+    <div class="eyebrow">08 · MERCATI</div>
+    <h2>Osserva l'andamento dei <span>mercati</span></h2>
+    <p>I grafici permettono di osservare l'andamento storico degli strumenti finanziari. Ricorda che le performance passate non garantiscono risultati futuri.</p>
+
+    <h3>S&P 500</h3>
+    <iframe title="Grafico S&P 500" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_sp2&symbol=SP%3ASPX&interval=D&hidesidetoolbar=1&theme=dark&style=1&locale=it"></iframe>
+
+    <h3 style="margin-top:25px">Tesla</h3>
+    <iframe title="Grafico Tesla" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_tsla&symbol=NASDAQ%3ATSLA&interval=D&hidesidetoolbar=1&theme=dark&style=1&locale=it"></iframe>
+  </section>
+
+  <section id="broker">
+    <div class="eyebrow">09 · OPERATIVITÀ</div>
+    <h2>Come scegliere un <span>broker</span></h2>
+    <p>Per acquistare strumenti finanziari è necessario utilizzare un intermediario autorizzato. La scelta dovrebbe basarsi su costi, strumenti disponibili, affidabilità, assistenza e regime fiscale.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Trade Republic</h3>
+        <p>È una piattaforma che permette di investire in diversi strumenti finanziari. Prima di aprire un conto, verifica il tariffario aggiornato, i servizi e le condizioni applicabili.</p>
+      </div>
+
+      <div class="card">
+        <h3>Fineco</h3>
+        <p>È un intermediario bancario e di investimento che offre diversi strumenti e servizi. Personalmente utilizzo Fineco: valuta comunque costi e caratteristiche in base alle tue esigenze.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      Questi sono esempi informativi, non raccomandazioni. Verifica sempre condizioni contrattuali, autorizzazioni e costi aggiornati prima di scegliere.
+    </div>
+  </section>
+
+  <section id="conclusione">
+    <div class="eyebrow">10 · CONCLUSIONE</div>
+    <h2>Il tuo percorso <span>inizia da qui</span></h2>
+    <p>Investire significa imparare, informarsi e prendere decisioni consapevoli. Non esistono rendimenti garantiti né scorciatoie per diventare ricchi velocemente.</p>
+    <p>Parti dalle basi, definisci i tuoi obiettivi e costruisci un metodo sostenibile nel tempo.</p>
+    <div class="quote">La conoscenza è il primo investimento da fare su te stesso.</div>
+  </section>
+
+</main>
+</div>
+
+<!-- FOOTER CON LOGO -->
+<footer>
+  <img src="newsbrief-logo.jpg" alt="Newsbrief Finance">
+  <p><strong>NEWSBRIEF FINANCE</strong></p>
+  <p>Informazione ed educazione finanziaria.</p>
+  <p class="small">
+    I contenuti hanno finalità esclusivamente informative ed educative e non costituiscono consulenza finanziaria, sollecitazione all'investimento o raccomandazioni personalizzate. Gli investimenti comportano rischi, inclusa la possibile perdita del capitale.
+  </p>
+  <p style="margin-top:15px">© 2026 Newsbrief Finance</p>
+</footer>
+
+<script>
+function showCheckout(){
+  document.getElementById("freeContent").style.display="none";
+  document.getElementById("checkoutScreen").style.display="block";
+  document.getElementById("premiumContent").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showFree(){
+  document.getElementById("checkoutScreen").style.display="none";
+  document.getElementById("freeContent").style.display="block";
+  document.getElementById("premiumContent").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// CALCOLATORE PAC
+const monthly=document.getElementById("monthly");
+const years=document.getElementById("years");
+const rate=document.getElementById("rate");
+
+function euro(value){
+  return new Intl.NumberFormat("it-IT",{
+    style:"currency",
+    currency:"EUR",
+    maximumFractionDigits:0
+  }).format(value);
+}
+
+function calculatePAC(){
+  const m=Number(monthly.value);
+  const y=Number(years.value);
+  const r=Number(rate.value)/100;
+  const n=y*12;
+  const monthlyRate=Math.pow(1+r,1/12)-1;
+
+  let total;
+
+  if(monthlyRate===0){
+    total=m*n;
+  }else{
+    total=m*((Math.pow(1+monthlyRate,n)-1)/monthlyRate);
+  }
+
+  const invested=m*n;
+  const gain=total-invested;
+
+  document.getElementById("monthlyLabel").textContent=euro(m);
+  document.getElementById("yearsLabel").textContent=y+" anni";
+  document.getElementById("rateLabel").textContent=(r*100)+"%";
+  document.getElementById("invested").textContent=euro(invested);
+  document.getElementById("finalValue").textContent=euro(total);
+  document.getElementById("gain").textContent=euro(gain);
+}
+
+monthly.addEventListener("input",calculatePAC);
+years.addEventListener("input",calculatePAC);
+rate.addEventListener("input",calculatePAC);
+
+calculatePAC();
+</script>
+
+</body>
+</html>
